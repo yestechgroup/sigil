@@ -1,5 +1,27 @@
 # sigil
 
+> [!IMPORTANT]
+> **This repository is archived. sigil now lives in
+> [yestechgroup/pherolang](https://github.com/yestechgroup/pherolang).**
+> The code was imported at this repository's last commit, `0e1e4b1`
+> (Epic RN, [yestechgroup/pherolang#391](https://github.com/yestechgroup/pherolang/issues/391);
+> [ADR 0012](https://github.com/yestechgroup/pherolang/blob/main/docs/adr/0012-rune-is-an-in-tree-surface.md)).
+> `.rosetta` is a first-class Phero Lang surface there. This repository is
+> read-only: open issues and pull requests against pherolang.
+>
+> | Here | In pherolang |
+> |---|---|
+> | `sigil-syntax` (parser, lowering) | `phero-syntax` (`phero_syntax::rune::parse_rune`, `format_rune`) |
+> | `sigil-model` | `crates/phero-rune-model` |
+> | `sigil-resolve` | `crates/phero-rune-resolve` |
+> | `sigil-diag` | `crates/sigil-diag` (staged: spans moved to `phero-parser`, codes to the `phero-diagnostics` registry) |
+> | `sigil-cli` (`sigil check`/`model`) | `pherolang check` / `pherolang ir [--exact]` / `pherolang fmt` (`phero_driver::rune`) |
+> | `sigil-lsp` | `pherolang lsp` (`crates/phero-lsp`) and the VS Code extension in `editors/vscode` |
+> | `tests/` conformance and oracle fixtures, the CDM snapshot | `tests/rune/` |
+> | `scripts/oracle_compare.py`, `scripts/fetch-cdm.sh` | `scripts/rune/` |
+> | `tools/oracle-dumper` | `tools/rune-oracle-dumper`, run by the `scripts/ci-local.sh rune-oracle` deep gate |
+> | `docs/` | `docs/rune/` |
+
 A native-Rust toolchain for the [Rune DSL](https://rune.finos.org) — the
 language of `.rosetta` files used by the FINOS
 [rune-dsl](https://github.com/finos/rune-dsl) project (formerly Rosetta).
